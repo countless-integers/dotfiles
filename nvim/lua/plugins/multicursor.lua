@@ -5,10 +5,10 @@ return {
 		mc.setup()
 		local set = vim.keymap.set
 		-- Select word under cursor, then select next/prev occurrence
-		set({ "n", "x" }, "<A-n>", function()
+		set({ "n", "x" }, "<A-d>", function()
 			mc.matchAddCursor(1)
 		end)
-		set({ "n", "x" }, "<A-N>", function()
+		set({ "n", "x" }, "<A-D>", function()
 			mc.matchSkipCursor(1)
 		end)
 		set({ "n", "x" }, "<A-p>", function()
