@@ -41,6 +41,11 @@ return {
     },
     picker = {
       enabled = true,
+      sources = {
+        explorer = {
+          jump = { close = true },
+        },
+      },
       -- work-around for less agressive filepath truncating from this GH issue:
       -- @see: https://github.com/folke/snacks.nvim/issues/1217#issuecomment-2661465574
       actions = {
