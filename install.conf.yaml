@@ -243,4 +243,19 @@
           echo "You can install it with:"
           echo 'sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'
         fi
+    - description: "Generate nushell autoload scripts for starship/atuin/zoxide"
+      command: |
+        if ! command -v nu &>/dev/null; then
+          exit 0
+        fi
+        AUTOLOAD_DIR="$HOME/.config/nushell/autoload"
+        mkdir -p "$AUTOLOAD_DIR"
+        if command -v starship &>/dev/null; then starship init nu > "$AUTOLOAD_DIR/starship.nu"; else rm -f "$AUTOLOAD_DIR/starship.nu"; fi
+        if command -v atuin &>/dev/null; then atuin init nu --disable-up-arrow > "$AUTOLOAD_DIR/atuin.nu"; else rm -f "$AUTOLOAD_DIR/atuin.nu"; fi
+        if command -v zoxide &>/dev/null; then zoxide init nushell > "$AUTOLOAD_DIR/zoxide.nu"; else rm -f "$AUTOLOAD_DIR/zoxide.nu"; fi
+        # Remove old config files (superseded by autoload).
+        rm -f "$HOME/.config/nushell/starship.nu" "$HOME/.config/nushell/atuin.nu" "$HOME/.config/nushell/zoxide.nu"
+      quiet: true
+      stderr: true
+      stdout: true
 
