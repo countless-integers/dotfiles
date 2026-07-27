@@ -96,6 +96,11 @@
       create: true
       glob: true
       path: zellij/*
+    ~/.config/herdr/:
+      if: 'command -v herdr >/dev/null 2>&1'
+      create: true
+      glob: true
+      path: herdr/*
     ~/.config/mpv/:
       create: true
       glob: true
