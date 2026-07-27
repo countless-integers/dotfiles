@@ -13,6 +13,9 @@ $env.config.cursor_shape = {
 alias lg = lazygit
 alias vim = nvim
 alias vi = nvim
+alias l = lsd
+alias ll = lsd -al
+alias tree = lsd --tree
 
 # --- Theme ---
 source ~/.config/nushell/theme.nu
