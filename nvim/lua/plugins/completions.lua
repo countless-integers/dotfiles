@@ -34,6 +34,9 @@ return {
       -- (Default) Only show the documentation popup when manually triggered
       completion = { documentation = { auto_show = false } },
 
+      -- Default is -3, this would reduce the penalty to score for snippets to get them higher up
+      snippets = { score_offset = 0 },
+
       appearance = {
         -- Sets the fallback highlight groups to nvim-cmp's highlight groups
         -- Useful for when your theme doesn't support blink.cmp
@@ -57,6 +60,11 @@ return {
             name = "LazyDev",
             module = "lazydev.integrations.blink",
             score_offset = 100,
+          },
+          -- Default is -1. Combined with snippets.score_offset above, snippets
+          -- go from a net -4 to a net +1 ?
+          snippets = {
+            score_offset = 1,
           },
         },
       },
