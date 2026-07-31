@@ -32,7 +32,7 @@ config.font = wezterm.font_with_fallback {
 -- macOS
 local font_size = 16
 if wezterm.target_triple:find 'linux' then
-  font_size = 13
+  font_size = 11
 end
 config.font_size = font_size
 config.line_height = 1.3
