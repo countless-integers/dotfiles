@@ -22,8 +22,7 @@ keybinds {
         bind "Alt z" { ToggleFocusFullscreen; }
     }
 
-    // Directional navigation while locked. Upstream binds these in
-    // shared_except "locked", which excludes precisely this mode.
+    // upstream binds these in shared_except "locked", skipping this mode
     locked {
         bind "Alt left"  { MoveFocusOrTab "left"; }
         bind "Alt right" { MoveFocusOrTab "right"; }
@@ -35,7 +34,7 @@ keybinds {
         bind "Alt k" { MoveFocus "up"; }
     }
 
-    // Navigating away from a scrolled pane should also leave scroll mode.
+    // navigating away should also leave scroll mode
     scroll {
         bind "Alt left"  { MoveFocusOrTab "left"; SwitchToMode "normal"; }
         bind "Alt right" { MoveFocusOrTab "right"; SwitchToMode "normal"; }
@@ -47,139 +46,9 @@ keybinds {
         bind "Alt k" { MoveFocus "up"; SwitchToMode "normal"; }
     }
 
-    // Fullscreen without a trip through pane mode. Excluded from scroll and
-    // search, where Ctrl f is PageScrollDown, and from locked so the program
-    // in the pane gets it.
+    // Ctrl f is PageScrollDown in scroll/search
     shared_except "locked" "scroll" "search" {
         bind "Ctrl f" { ToggleFocusFullscreen; }
-    }
-}
-themes {
-    catppuccin-macchiato-muted {
-        text_unselected {
-            base 128 135 162
-            background 30 32 48
-            emphasis_0 138 173 244
-            emphasis_1 128 135 162
-            emphasis_2 147 154 183
-            emphasis_3 128 135 162
-        }
-        text_selected {
-            base 202 211 245
-            background 91 96 120
-            emphasis_0 245 169 127
-            emphasis_1 145 215 227
-            emphasis_2 166 218 149
-            emphasis_3 245 189 230
-        }
-        ribbon_selected {
-            base 30 32 48
-            background 138 173 244
-            emphasis_0 24 25 38
-            emphasis_1 30 32 48
-            emphasis_2 36 39 58
-            emphasis_3 54 58 79
-        }
-        ribbon_unselected {
-            base 147 154 183
-            background 54 58 79
-            emphasis_0 184 192 224
-            emphasis_1 73 77 100
-            emphasis_2 165 173 203
-            emphasis_3 245 169 127
-        }
-        table_title {
-            base 166 218 149
-            background 0
-            emphasis_0 245 169 127
-            emphasis_1 145 215 227
-            emphasis_2 166 218 149
-            emphasis_3 245 189 230
-        }
-        table_cell_selected {
-            base 202 211 245
-            background 91 96 120
-            emphasis_0 245 169 127
-            emphasis_1 145 215 227
-            emphasis_2 166 218 149
-            emphasis_3 245 189 230
-        }
-        table_cell_unselected {
-            base 202 211 245
-            background 30 32 48
-            emphasis_0 245 169 127
-            emphasis_1 145 215 227
-            emphasis_2 166 218 149
-            emphasis_3 245 189 230
-        }
-        list_selected {
-            base 202 211 245
-            background 91 96 120
-            emphasis_0 245 169 127
-            emphasis_1 145 215 227
-            emphasis_2 166 218 149
-            emphasis_3 245 189 230
-        }
-        list_unselected {
-            base 202 211 245
-            background 30 32 48
-            emphasis_0 245 169 127
-            emphasis_1 145 215 227
-            emphasis_2 166 218 149
-            emphasis_3 245 189 230
-        }
-        frame_selected {
-            base 128 135 162
-            background 0
-            emphasis_0 165 173 203
-            emphasis_1 147 154 183
-            emphasis_2 128 135 162
-            emphasis_3 0
-        }
-        frame_unselected {
-            base 73 77 100
-            background 0
-            emphasis_0 110 115 141
-            emphasis_1 110 115 141
-            emphasis_2 110 115 141
-            emphasis_3 0
-        }
-        frame_highlight {
-            base 138 173 244
-            background 0
-            emphasis_0 138 173 244
-            emphasis_1 184 192 224
-            emphasis_2 138 173 244
-            emphasis_3 138 173 244
-        }
-        exit_code_success {
-            base 166 218 149
-            background 0
-            emphasis_0 145 215 227
-            emphasis_1 30 32 48
-            emphasis_2 245 189 230
-            emphasis_3 138 173 244
-        }
-        exit_code_error {
-            base 237 135 150
-            background 0
-            emphasis_0 238 212 159
-            emphasis_1 0
-            emphasis_2 0
-            emphasis_3 0
-        }
-        multiplayer_user_colors {
-            player_1 245 189 230
-            player_2 138 173 244
-            player_3 0
-            player_4 238 212 159
-            player_5 145 215 227
-            player_6 0
-            player_7 237 135 150
-            player_8 0
-            player_9 0
-            player_10 0
-        }
     }
 }
 
@@ -208,12 +77,9 @@ plugins {
 // eg. "file:/path/to/my-plugin.wasm"
 // eg. "https://example.com/my-plugin.wasm"
 //
-// NOTE: this block *replaces* zellij's shipped default rather than merging
-// with it (config.background_plugins is assigned, not merged), so anything
-// listed in the default has to be repeated here or it silently disappears.
+// NOTE: replaces the shipped default, does not merge — repeat its entries here.
 load_plugins {
-    // makes file paths in pane output alt+clickable: opens $EDITOR in a
-    // floating pane, at the right line for `path:42:5`-style output
+    // alt+click file paths -> $EDITOR floating, at the right line
     "zellij:link"
 }
 web_client {
