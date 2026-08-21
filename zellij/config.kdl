@@ -1,165 +1,8 @@
-keybinds clear-defaults=true {
-    locked {
-        bind "Ctrl g" { SwitchToMode "normal"; }
-        bind "Alt h" "Alt left"  { MoveFocusOrTab "left"; }
-        bind "Alt l" "Alt right" { MoveFocusOrTab "right"; }
-        bind "Alt j" "Alt down"  { MoveFocus "down"; }
-        bind "Alt k" "Alt up"    { MoveFocus "up"; }
-        bind "Alt n" { NewPane; }
-        bind "Alt x" { ToggleFloatingPanes; }
-        // autolock: manually unlock and stop autolock re-locking this pane
-        bind "Alt g" {
-            MessagePlugin "autolock" { payload "disable"; }
-            SwitchToMode "normal";
-        }
-    }
-    normal {
-        // autolock: re-assess lock state immediately after running a command
-        bind "Enter" {
-            WriteChars "\u{000D}";
-            MessagePlugin "autolock" {};
-        }
-    }
-    pane {
-        bind "left" { MoveFocus "left"; }
-        bind "down" { MoveFocus "down"; }
-        bind "up" { MoveFocus "up"; }
-        bind "right" { MoveFocus "right"; }
-        bind "c" { SwitchToMode "renamepane"; PaneNameInput 0; }
-        bind "d" { NewPane "down"; SwitchToMode "normal"; }
-        bind "e" { TogglePaneEmbedOrFloating; SwitchToMode "normal"; }
-        bind "f" { ToggleFocusFullscreen; SwitchToMode "normal"; }
-        bind "h" { MoveFocus "left"; }
-        bind "i" { TogglePanePinned; SwitchToMode "normal"; }
-        bind "j" { MoveFocus "down"; }
-        bind "k" { MoveFocus "up"; }
-        bind "l" { MoveFocus "right"; }
-        bind "n" { NewPane; SwitchToMode "normal"; }
-        bind "p" { SwitchFocus; }
-        bind "Ctrl p" { SwitchToMode "normal"; }
-        bind "r" { NewPane "right"; SwitchToMode "normal"; }
-        bind "w" { ToggleFloatingPanes; SwitchToMode "normal"; }
-        bind "z" { TogglePaneFrames; SwitchToMode "normal"; }
-    }
-    tab {
-        bind "left" { GoToPreviousTab; }
-        bind "down" { GoToNextTab; }
-        bind "up" { GoToPreviousTab; }
-        bind "right" { GoToNextTab; }
-        bind "1" { GoToTab 1; SwitchToMode "normal"; }
-        bind "2" { GoToTab 2; SwitchToMode "normal"; }
-        bind "3" { GoToTab 3; SwitchToMode "normal"; }
-        bind "4" { GoToTab 4; SwitchToMode "normal"; }
-        bind "5" { GoToTab 5; SwitchToMode "normal"; }
-        bind "6" { GoToTab 6; SwitchToMode "normal"; }
-        bind "7" { GoToTab 7; SwitchToMode "normal"; }
-        bind "8" { GoToTab 8; SwitchToMode "normal"; }
-        bind "9" { GoToTab 9; SwitchToMode "normal"; }
-        bind "[" { BreakPaneLeft; SwitchToMode "normal"; }
-        bind "]" { BreakPaneRight; SwitchToMode "normal"; }
-        bind "b" { BreakPane; SwitchToMode "normal"; }
-        bind "h" { GoToPreviousTab; }
-        bind "j" { GoToNextTab; }
-        bind "k" { GoToPreviousTab; }
-        bind "l" { GoToNextTab; }
-        bind "n" { NewTab; SwitchToMode "normal"; }
-        bind "r" { SwitchToMode "renametab"; TabNameInput 0; }
-        bind "s" { ToggleActiveSyncTab; SwitchToMode "normal"; }
-        bind "Ctrl t" { SwitchToMode "normal"; }
-        bind "x" { CloseTab; SwitchToMode "normal"; }
-        bind "tab" { ToggleTab; }
-    }
-    resize {
-        bind "left" { Resize "Increase left"; }
-        bind "down" { Resize "Increase down"; }
-        bind "up" { Resize "Increase up"; }
-        bind "right" { Resize "Increase right"; }
-        bind "+" { Resize "Increase"; }
-        bind "-" { Resize "Decrease"; }
-        bind "=" { Resize "Increase"; }
-        bind "H" { Resize "Decrease left"; }
-        bind "J" { Resize "Decrease down"; }
-        bind "K" { Resize "Decrease up"; }
-        bind "L" { Resize "Decrease right"; }
-        bind "h" { Resize "Increase left"; }
-        bind "j" { Resize "Increase down"; }
-        bind "k" { Resize "Increase up"; }
-        bind "l" { Resize "Increase right"; }
-        bind "Ctrl n" { SwitchToMode "normal"; }
-    }
-    move {
-        bind "left" { MovePane "left"; }
-        bind "down" { MovePane "down"; }
-        bind "up" { MovePane "up"; }
-        bind "right" { MovePane "right"; }
-        bind "h" { MovePane "left"; }
-        bind "Ctrl h" { SwitchToMode "normal"; }
-        bind "j" { MovePane "down"; }
-        bind "k" { MovePane "up"; }
-        bind "l" { MovePane "right"; }
-        bind "n" { MovePane; }
-        bind "p" { MovePaneBackwards; }
-        bind "tab" { MovePane; }
-    }
-    scroll {
-        bind "Alt left" { MoveFocusOrTab "left"; SwitchToMode "normal"; }
-        bind "Alt down" { MoveFocus "down"; SwitchToMode "normal"; }
-        bind "Alt up" { MoveFocus "up"; SwitchToMode "normal"; }
-        bind "Alt right" { MoveFocusOrTab "right"; SwitchToMode "normal"; }
-        bind "e" { EditScrollback; SwitchToMode "normal"; }
-        bind "Alt h" { MoveFocusOrTab "left"; SwitchToMode "normal"; }
-        bind "Alt j" { MoveFocus "down"; SwitchToMode "normal"; }
-        bind "Alt k" { MoveFocus "up"; SwitchToMode "normal"; }
-        bind "Alt l" { MoveFocusOrTab "right"; SwitchToMode "normal"; }
-        bind "s" { SwitchToMode "entersearch"; SearchInput 0; }
-    }
-    search {
-        bind "c" { SearchToggleOption "CaseSensitivity"; }
-        bind "n" { Search "down"; }
-        bind "o" { SearchToggleOption "WholeWord"; }
-        bind "p" { Search "up"; }
-        bind "w" { SearchToggleOption "Wrap"; }
-    }
-    session {
-        bind "a" {
-            LaunchOrFocusPlugin "zellij:about" {
-                floating true
-                move_to_focused_tab true
-            }
-            SwitchToMode "normal"
-        }
-        bind "c" {
-            LaunchOrFocusPlugin "configuration" {
-                floating true
-                move_to_focused_tab true
-            }
-            SwitchToMode "normal"
-        }
-        bind "Ctrl o" { SwitchToMode "normal"; }
-        bind "p" {
-            LaunchOrFocusPlugin "plugin-manager" {
-                floating true
-                move_to_focused_tab true
-            }
-            SwitchToMode "normal"
-        }
-        bind "w" {
-            LaunchOrFocusPlugin "session-manager" {
-                floating true
-                move_to_focused_tab true
-            }
-            SwitchToMode "normal"
-        }
-    }
+keybinds {
+    unbind "Alt f"
+
+    // `shared` is the only block that also covers Locked mode
     shared {
-        // autolock: re-enable automatic locking (after an Alt g disable)
-        bind "Alt Shift g" {
-            MessagePlugin "autolock" { payload "enable"; }
-        }
-        // toggle fullscreen from any mode, incl. locked (e.g. an nvim pane)
-        bind "Alt z" { ToggleFocusFullscreen; }
-        // jump straight to a tab from any mode (incl. locked nvim panes)
-        // no SwitchToMode: let autolock re-assess lock state on the new tab
         bind "Alt 1" { GoToTab 1; }
         bind "Alt 2" { GoToTab 2; }
         bind "Alt 3" { GoToTab 3; }
@@ -168,187 +11,58 @@ keybinds clear-defaults=true {
         bind "Alt 6" { GoToTab 6; }
         bind "Alt 7" { GoToTab 7; }
         bind "Alt 8" { GoToTab 8; }
-    }
-    shared_except "locked" {
-        // autolock: manually lock now and stop autolock unlocking
-        bind "Alt g" {
-            MessagePlugin "autolock" { payload "disable"; }
-            SwitchToMode "locked";
+        bind "Alt 0" {
+            LaunchOrFocusPlugin "zellij:layout-manager" {
+                floating true
+                move_to_focused_tab true
+            }
         }
-        bind "Alt +" { Resize "Increase"; }
-        bind "Alt -" { Resize "Decrease"; }
-        bind "Alt =" { Resize "Increase"; }
-        bind "Alt [" { PreviousSwapLayout; }
-        bind "Alt ]" { NextSwapLayout; }
-        bind "Alt x" { ToggleFloatingPanes; }
-        bind "Ctrl g" { SwitchToMode "locked"; }
-        bind "Alt i" { MoveTab "left"; }
         bind "Alt n" { NewPane; }
-        bind "Alt o" { MoveTab "right"; }
-        bind "Ctrl q" { Quit; }
+        bind "Alt x" { ToggleFloatingPanes; }
+        bind "Alt z" { ToggleFocusFullscreen; }
     }
-    shared_except "locked" "move" {
-        bind "Ctrl h" { SwitchToMode "move"; }
-    }
-    shared_except "locked" "session" {
-        bind "Ctrl o" { SwitchToMode "session"; }
-    }
-    shared_except "locked" "scroll" {
-        bind "Alt left" { MoveFocusOrTab "left"; }
-        bind "Alt down" { MoveFocus "down"; }
-        bind "Alt up" { MoveFocus "up"; }
+
+    // Directional navigation while locked. Upstream binds these in
+    // shared_except "locked", which excludes precisely this mode.
+    locked {
+        bind "Alt left"  { MoveFocusOrTab "left"; }
         bind "Alt right" { MoveFocusOrTab "right"; }
+        bind "Alt down"  { MoveFocus "down"; }
+        bind "Alt up"    { MoveFocus "up"; }
         bind "Alt h" { MoveFocusOrTab "left"; }
+        bind "Alt l" { MoveFocusOrTab "right"; }
         bind "Alt j" { MoveFocus "down"; }
         bind "Alt k" { MoveFocus "up"; }
-        bind "Alt l" { MoveFocusOrTab "right"; }
     }
-    shared_except "locked" "scroll" "search" "tmux" {
-        bind "Ctrl b" { SwitchToMode "tmux"; }
+
+    // Navigating away from a scrolled pane should also leave scroll mode.
+    scroll {
+        bind "Alt left"  { MoveFocusOrTab "left"; SwitchToMode "normal"; }
+        bind "Alt right" { MoveFocusOrTab "right"; SwitchToMode "normal"; }
+        bind "Alt down"  { MoveFocus "down"; SwitchToMode "normal"; }
+        bind "Alt up"    { MoveFocus "up"; SwitchToMode "normal"; }
+        bind "Alt h" { MoveFocusOrTab "left"; SwitchToMode "normal"; }
+        bind "Alt l" { MoveFocusOrTab "right"; SwitchToMode "normal"; }
+        bind "Alt j" { MoveFocus "down"; SwitchToMode "normal"; }
+        bind "Alt k" { MoveFocus "up"; SwitchToMode "normal"; }
     }
+
+    // Fullscreen without a trip through pane mode. Excluded from scroll and
+    // search, where Ctrl f is PageScrollDown, and from locked so the program
+    // in the pane gets it.
     shared_except "locked" "scroll" "search" {
-        bind "Ctrl s" { SwitchToMode "scroll"; }
         bind "Ctrl f" { ToggleFocusFullscreen; }
     }
-    shared_except "locked" "tab" {
-        bind "Ctrl t" { SwitchToMode "tab"; }
-    }
-    shared_except "locked" "pane" {
-        bind "Ctrl p" { SwitchToMode "pane"; }
-    }
-    shared_except "locked" "resize" {
-        bind "Ctrl n" { SwitchToMode "resize"; }
-    }
-    shared_except "normal" "locked" "entersearch" {
-        bind "enter" { SwitchToMode "normal"; }
-    }
-    shared_except "normal" "locked" "entersearch" "renametab" "renamepane" {
-        bind "esc" { SwitchToMode "normal"; }
-    }
-    shared_among "pane" "tmux" {
-        bind "x" { CloseFocus; SwitchToMode "normal"; }
-    }
-    shared_among "scroll" "search" {
-        bind "PageDown" { PageScrollDown; }
-        bind "PageUp" { PageScrollUp; }
-        bind "left" { PageScrollUp; }
-        bind "down" { ScrollDown; }
-        bind "up" { ScrollUp; }
-        bind "right" { PageScrollDown; }
-        bind "Ctrl b" { PageScrollUp; }
-        bind "Ctrl c" { ScrollToBottom; SwitchToMode "normal"; }
-        bind "d" { HalfPageScrollDown; }
-        bind "Ctrl f" { PageScrollDown; }
-        bind "h" { PageScrollUp; }
-        bind "j" { ScrollDown; }
-        bind "k" { ScrollUp; }
-        bind "l" { PageScrollDown; }
-        bind "Ctrl s" { SwitchToMode "normal"; }
-        bind "u" { HalfPageScrollUp; }
-    }
-    entersearch {
-        bind "Ctrl c" { SwitchToMode "scroll"; }
-        bind "esc" { SwitchToMode "scroll"; }
-        bind "enter" { SwitchToMode "search"; }
-    }
-    renametab {
-        bind "esc" { UndoRenameTab; SwitchToMode "tab"; }
-    }
-    shared_among "renametab" "renamepane" {
-        bind "Ctrl c" { SwitchToMode "normal"; }
-    }
-    renamepane {
-        bind "esc" { UndoRenamePane; SwitchToMode "pane"; }
-    }
-    shared_among "session" "tmux" {
-        bind "d" { Detach; }
-    }
-    tmux {
-        bind "left" { MoveFocus "left"; SwitchToMode "normal"; }
-        bind "down" { MoveFocus "down"; SwitchToMode "normal"; }
-        bind "up" { MoveFocus "up"; SwitchToMode "normal"; }
-        bind "right" { MoveFocus "right"; SwitchToMode "normal"; }
-        bind "space" { NextSwapLayout; }
-        bind "\"" { NewPane "down"; SwitchToMode "normal"; }
-        bind "%" { NewPane "right"; SwitchToMode "normal"; }
-        bind "," { SwitchToMode "renametab"; }
-        bind "[" { SwitchToMode "scroll"; }
-        bind "Ctrl b" { Write 2; SwitchToMode "normal"; }
-        bind "c" { NewTab; SwitchToMode "normal"; }
-        bind "h" { MoveFocus "left"; SwitchToMode "normal"; }
-        bind "j" { MoveFocus "down"; SwitchToMode "normal"; }
-        bind "k" { MoveFocus "up"; SwitchToMode "normal"; }
-        bind "l" { MoveFocus "right"; SwitchToMode "normal"; }
-        bind "n" { GoToNextTab; SwitchToMode "normal"; }
-        bind "o" { FocusNextPane; }
-        bind "p" { GoToPreviousTab; SwitchToMode "normal"; }
-        bind "z" { ToggleFocusFullscreen; SwitchToMode "normal"; }
-    }
 }
-
-// Plugin aliases - can be used to change the implementation of Zellij
-// changing these requires a restart to take effect
-plugins {
-    autolock location="file:~/.config/zellij/plugins/zellij-autolock.wasm" {
-        is_enabled true
-        triggers "nvim|vim|git|fzf|zoxide|atuin|lazygit"
-        reaction_seconds "0.3"
-        print_to_log false
-    }
-    about location="zellij:about"
-    // tooltip: floating key hints, shown automatically when entering a
-    // non-base mode (not Locked/Tmux/rename/search) and toggleable with F1
-    compact-bar location="zellij:compact-bar" {
-        tooltip "F1"
-    }
-    configuration location="zellij:configuration"
-    filepicker location="zellij:strider" {
-        cwd "/"
-    }
-    plugin-manager location="zellij:plugin-manager"
-    session-manager location="zellij:session-manager"
-    status-bar location="zellij:status-bar"
-    strider location="zellij:strider"
-    tab-bar location="zellij:tab-bar"
-    welcome-screen location="zellij:session-manager" {
-        welcome_screen true
-    }
-}
-
-// Plugins to load in the background when a new session starts
-// eg. "file:/path/to/my-plugin.wasm"
-// eg. "https://example.com/my-plugin.wasm"
-load_plugins {
-    autolock
-}
-
-// Use a simplified UI without special fonts (arrow glyphs)
-// Options:
-//   - true
-//   - false (Default)
-//
-// simplified_ui true
-
-// Muted catppuccin-macchiato: zellij's built-in theme paints every keybinding
-// chip with a near-white Text (#cad3f5) background and the active one green.
-// This copy keeps the palette but drops the bars into surface0/overlay greys,
-// leaving lavender as the single accent so only an *active* mode stands out.
-// Unchanged from the built-in: tables, lists, exit codes, multiplayer colours.
 themes {
     catppuccin-macchiato-muted {
-        // bare bar text (labels, hints) — recedes into the background.
-        // compact-bar picks the mode indicator's colour from here by mode
-        // (see compact-bar/src/line.rs:334) so these three carry the accent:
-        //   emphasis_0 -> any ACTIVE mode   (pane/tab/resize/scroll/...)
-        //   emphasis_2 -> NORMAL
-        //   emphasis_3 -> LOCKED, and the "F1 Tooltip" hint
         text_unselected {
-            base 128 135 162        // overlay1  #8087a2  (was text)
-            background 30 32 48     // mantle    #1e2030
-            emphasis_0 138 173 244  // blue      #8aadf4  <- ACCENT: active mode
-            emphasis_1 128 135 162  // overlay1  (was sky)
-            emphasis_2 147 154 183  // overlay2  — NORMAL stays quiet
-            emphasis_3 128 135 162  // overlay1  — LOCKED quietest (autolock)
+            base 128 135 162
+            background 30 32 48
+            emphasis_0 138 173 244
+            emphasis_1 128 135 162
+            emphasis_2 147 154 183
+            emphasis_3 128 135 162
         }
         text_selected {
             base 202 211 245
@@ -358,25 +72,21 @@ themes {
             emphasis_2 166 218 149
             emphasis_3 245 189 230
         }
-        // active tab chip — same accent as the active mode above
         ribbon_selected {
-            base 30 32 48           // mantle    — tab label on the accent
-            background 138 173 244  // blue      #8aadf4  <- ACCENT: active tab
-            emphasis_0 24 25 38     // crust     — highlighted key char
-            emphasis_1 30 32 48     // mantle
-            emphasis_2 36 39 58     // base
-            emphasis_3 54 58 79     // surface0  — bell on the active tab
+            base 30 32 48
+            background 138 173 244
+            emphasis_0 24 25 38
+            emphasis_1 30 32 48
+            emphasis_2 36 39 58
+            emphasis_3 54 58 79
         }
-        // inactive tabs / inactive chips: dark chip, dim label.
-        // emphasis_1 is the *background* of alternate tabs (tab.rs:34), so it
-        // must stay darker than `base` above or the label becomes unreadable.
         ribbon_unselected {
-            base 147 154 183        // overlay2  (was mantle)
-            background 54 58 79     // surface0  #363a4f  (was text)
-            emphasis_0 184 192 224  // subtext1  — highlighted key char
-            emphasis_1 73 77 100    // surface1  — alternate-tab background
-            emphasis_2 165 173 203  // subtext0
-            emphasis_3 245 169 127  // peach     — bell on a background tab
+            base 147 154 183
+            background 54 58 79
+            emphasis_0 184 192 224
+            emphasis_1 73 77 100
+            emphasis_2 165 173 203
+            emphasis_3 245 169 127
         }
         table_title {
             base 166 218 149
@@ -418,29 +128,27 @@ themes {
             emphasis_2 166 218 149
             emphasis_3 245 189 230
         }
-        // focused pane border: grey rather than green, but pinned against an
-        // explicit surface1 for the unfocused ones so focus stays legible
         frame_selected {
-            base 128 135 162        // overlay1  (was green)
+            base 128 135 162
             background 0
-            emphasis_0 165 173 203  // subtext0  (was peach)
-            emphasis_1 147 154 183  // overlay2  (was sky)
-            emphasis_2 128 135 162  // overlay1  (was pink)
+            emphasis_0 165 173 203
+            emphasis_1 147 154 183
+            emphasis_2 128 135 162
             emphasis_3 0
         }
         frame_unselected {
-            base 73 77 100          // surface1  #494d64
+            base 73 77 100
             background 0
-            emphasis_0 110 115 141  // overlay0
+            emphasis_0 110 115 141
             emphasis_1 110 115 141
             emphasis_2 110 115 141
             emphasis_3 0
         }
         frame_highlight {
-            base 138 173 244        // blue      — matches the accent above
+            base 138 173 244
             background 0
             emphasis_0 138 173 244
-            emphasis_1 184 192 224  // subtext1
+            emphasis_1 184 192 224
             emphasis_2 138 173 244
             emphasis_3 138 173 244
         }
@@ -475,17 +183,76 @@ themes {
     }
 }
 
+// Plugin aliases - can be used to change the implementation of Zellij
+// changing these requires a restart to take effect
+plugins {
+    about location="zellij:about"
+    compact-bar location="zellij:compact-bar" {
+        tooltip "F1"
+    }
+    configuration location="zellij:configuration"
+    filepicker location="zellij:strider" {
+        cwd "/"
+    }
+    plugin-manager location="zellij:plugin-manager"
+    session-manager location="zellij:session-manager"
+    status-bar location="zellij:status-bar"
+    strider location="zellij:strider"
+    tab-bar location="zellij:tab-bar"
+    welcome-screen location="zellij:session-manager" {
+        welcome_screen true
+    }
+}
+
+// Plugins to load in the background when a new session starts
+// eg. "file:/path/to/my-plugin.wasm"
+// eg. "https://example.com/my-plugin.wasm"
+//
+// NOTE: this block *replaces* zellij's shipped default rather than merging
+// with it (config.background_plugins is assigned, not merged), so anything
+// listed in the default has to be repeated here or it silently disappears.
+load_plugins {
+    // makes file paths in pane output alt+clickable: opens $EDITOR in a
+    // floating pane, at the right line for `path:42:5`-style output
+    "zellij:link"
+}
+web_client {
+    font "monospace"
+}
+
+// Use a simplified UI without special fonts (arrow glyphs)
+// Options:
+//   - true
+//   - false (Default)
+//
+// simplified_ui true
+
+// Enable OSC8 hyperlink output
+// Options:
+//   - true (Default)
+//   - false
+//
+// osc8_hyperlinks true
+
 // Choose the theme that is specified in the themes section.
 // Default: default
 //
 theme "catppuccin-macchiato-muted"
+
+// Theme to use when the host terminal reports a dark color palette.
+// Requires `theme_light` to also be set; otherwise `theme` is used.
+//
 theme_dark "catppuccin-macchiato-muted"
+
+// Theme to use when the host terminal reports a light color palette.
+// Requires `theme_dark` to also be set; otherwise `theme` is used.
+//
 theme_light "catppuccin-latte"
 
 // Choose the base input mode of zellij.
 // Default: normal
 //
-default_mode "normal"
+default_mode "locked"
 
 // Choose the path to the default shell that zellij will use for opening new panes
 // Default: $SHELL
@@ -499,10 +266,11 @@ default_mode "normal"
 // The name of the default layout to load on startup
 // Default: "default"
 //
-// "compact" replaces the top tab-bar + bottom status-bar with a single
-// bottom compact-bar. Keybinding hints move into the F1 tooltip above.
-// Zellij ships swap layouts for it, so Alt [ / Alt ] keep working.
-default_layout "compact"
+// layouts/compact-default.kdl — same result as the built-in "compact", but as a 
+// real file it's also pickable by name in the layout-manager and via 
+// `new-tab --layout compact-default`. Only read when a session 
+// is *created*; existing sessions keep their original tab template.
+default_layout "compact-default"
 
 // The folder in which Zellij will look for layouts
 // (Requires restart)
@@ -649,6 +417,52 @@ default_layout "compact"
 // Default: true (if the host terminal supports it)
 //
 // support_kitty_keyboard_protocol false
+// Whether to make sure a local web server is running when a new Zellij session starts.
+// This web server will allow creating new sessions and attaching to existing ones that have
+// opted in to being shared in the browser.
+// When enabled, navigate to http://127.0.0.1:8082
+// (Requires restart)
+//
+// Note: a local web server can still be manually started from within a Zellij session or from the CLI.
+// If this is not desired, one can use a version of Zellij compiled without
+// `web_server_capability`
+//
+// Possible values:
+// - true
+// - false
+// Default: false
+//
+// web_server false
+// Whether to allow sessions started in the terminal to be shared through a local web server, assuming one is
+// running (see the `web_server` option for more details).
+// (Requires restart)
+//
+// Note: This is an administrative separation and not intended as a security measure.
+//
+// Possible values:
+// - "on" (allow web sharing through the local web server if it
+// is online)
+// - "off" (do not allow web sharing unless sessions explicitly opt-in to it)
+// - "disabled" (do not allow web sharing and do not permit sessions started in the terminal to opt-in to it)
+// Default: "off"
+//
+// web_sharing "off"
+// A path to a certificate file to be used when setting up the web client to serve the
+// connection over HTTPs
+//
+// web_server_cert "/path/to/cert.pem"
+// A path to a key file to be used when setting up the web client to serve the
+// connection over HTTPs
+//
+// web_server_key "/path/to/key.pem"
+/// Whether to enforce https connections to the web server when it is bound to localhost
+/// (127.0.0.0/8)
+///
+/// Note: https is ALWAYS enforced when bound to non-local interfaces
+///
+/// Default: false
+//
+// enforce_https_for_localhost false
 
 // Whether to stack panes when resizing beyond a certain size
 // Default: true
@@ -658,9 +472,53 @@ default_layout "compact"
 // Whether to show tips on startup
 // Default: true
 //
-// show_startup_tips false
+show_startup_tips false
 
 // Whether to show release notes on first version run
 // Default: true
 //
 // show_release_notes false
+
+// Whether to enable mouse hover effects and pane grouping functionality
+// default is true
+// advanced_mouse_actions false
+
+// Whether to enable mouse hover visual effects (frame highlight and help text)
+// default is true
+// mouse_hover_effects false
+
+// Whether to show visual bell indicators (pane/tab frame flash and [!] suffix)
+// default is true
+// visual_bell true
+
+// Whether to focus panes on mouse hover
+// default is false
+// focus_follows_mouse false
+
+// Whether clicking a pane to focus it also sends the click into the pane
+// default is false
+// mouse_click_through false
+
+// The ip address the web server should listen on when it starts
+// Default: "127.0.0.1"
+// (Requires restart)
+// web_server_ip "127.0.0.1"
+
+// The port the web server should listen on when it starts
+// Default: 8082
+// (Requires restart)
+// web_server_port 8082
+
+// A command to run (will be wrapped with sh -c and provided the RESURRECT_COMMAND env variable)
+// after Zellij attempts to discover a command inside a pane when resurrecting sessions, the STDOUT
+// of this command will be used instead of the discovered RESURRECT_COMMAND
+// can be useful for removing wrappers around commands
+// Note: be sure to escape backslashes and similar characters properly
+// post_command_discovery_hook "echo $RESURRECT_COMMAND | sed <your_regex_here>"
+
+// Number of async worker tasks to spawn per active client.
+//
+// Allocating few tasks may result in resource contention and lags. Small values (around 4) should
+// typically work best. Set to 0 to use the number of (physical) CPU cores.
+// Note: This only applies to web clients at the moment.
+// client_async_worker_tasks 4
