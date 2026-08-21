@@ -16,3 +16,19 @@ vim.keymap.set(
   end,
   { silent = true, buffer = bufnr }
 )
+vim.keymap.set(
+  "n",
+  "<leader>tt",
+  function()
+    vim.cmd.RustLsp('run') -- runs the test/binary under the cursor
+  end,
+  { silent = true, buffer = bufnr, desc = "Run target under cursor" }
+)
+vim.keymap.set(
+  "n",
+  "<leader>tl",
+  function()
+    vim.cmd.RustLsp({'run', bang = true}) -- reruns the last runnable
+  end,
+  { silent = true, buffer = bufnr, desc = "Rerun last target" }
+)
