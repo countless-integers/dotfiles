@@ -1,7 +1,6 @@
 // Muted catppuccin-macchiato: grey bars, blue as the only accent.
 themes {
     catppuccin-macchiato-muted {
-        // emphasis_0 active mode, _2 normal, _3 locked (compact-bar line.rs)
         text_unselected {
             base 128 135 162
             background 30 32 48
@@ -26,12 +25,11 @@ themes {
             emphasis_2 36 39 58
             emphasis_3 54 58 79
         }
-        // emphasis_1 is the alternate-tab background: keep darker than base
         ribbon_unselected {
-            base 147 154 183
-            background 54 58 79
+            base 30 32 48
+            background 128 135 162
             emphasis_0 184 192 224
-            emphasis_1 73 77 100
+            emphasis_1 110 115 141
             emphasis_2 165 173 203
             emphasis_3 245 169 127
         }
