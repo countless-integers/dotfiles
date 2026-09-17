@@ -91,3 +91,12 @@ if tmux info &>/dev/null; then
   tmux source "$CATPPUCCIN_PLUGIN/catppuccin_tmux.conf"
 fi
 echo "✔ ${UNCOMMENT_BLOCK} applied in $TMUX_THEME_DIR/theme.conf"
+
+if command -v zellij &>/dev/null; then
+  # `zellij action` exits 0 even when the session is gone, hence the EXITED filter
+  for ZELLIJ_SESSION in $(zellij ls -n 2>/dev/null | grep -v 'EXITED' | awk '{print $1}'); do
+    if zellij -s "$ZELLIJ_SESSION" action "set-${MODE}-theme" >/dev/null 2>&1; then
+      echo "✔ Zellij session $ZELLIJ_SESSION set to $MODE"
+    fi
+  done
+fi
