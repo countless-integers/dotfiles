@@ -46,6 +46,7 @@ keybinds {
         bind "Alt k" { MoveFocus "up"; SwitchToMode "normal"; }
         bind "Ctrl c" { ScrollToBottom; SwitchToMode "locked"; }
         bind "Esc"    { ScrollToBottom; SwitchToMode "locked"; }
+        bind "e"      { EditScrollback; SwitchToMode "locked"; }
     }
 
     // Ctrl f is PageScrollDown in scroll/search
