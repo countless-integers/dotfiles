@@ -96,21 +96,34 @@ export VISUAL="$EDITOR"
 # default mask
 umask 022
 
+# Integrate NVM if present
 export NVM_DIR="$HOME/.nvm"
-# Lazy-load nvm — only initializes on first use of nvm/node/npm/npx
-nvm() {
-  unset -f nvm node npm npx
-  # Standard install (Linux / manual), fallback to Homebrew (macOS)
-  if [ -s "$NVM_DIR/nvm.sh" ]; then
-    source "$NVM_DIR/nvm.sh"
-  elif [ -s "/opt/homebrew/opt/nvm/nvm.sh" ]; then
-    source "/opt/homebrew/opt/nvm/nvm.sh"
+_nvm_sh=""
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+  _nvm_sh="$NVM_DIR/nvm.sh"
+elif [ -s /opt/homebrew/opt/nvm/nvm.sh ]; then
+  _nvm_sh=/opt/homebrew/opt/nvm/nvm.sh
+fi
+
+if [ -n "$_nvm_sh" ]; then
+  if [ -s "$NVM_DIR/alias/default" ]; then
+    _nvm_bin=( $NVM_DIR/versions/node/v${$(<$NVM_DIR/alias/default)#v}*(N/nOn[1]) )
+    [ -n "$_nvm_bin" ] && export PATH="$_nvm_bin/bin:$PATH"
+    unset _nvm_bin
   fi
-  nvm "$@"
-}
-node() { nvm; node "$@"; }
-npm()  { nvm; npm  "$@"; }
-npx()  { nvm; npx  "$@"; }
+
+  _load_nvm() {
+    unset -f nvm node npm npx _load_nvm
+    source "$_nvm_sh"
+    unset _nvm_sh
+  }
+  nvm()  { _load_nvm; nvm  "$@"; }
+  node() { _load_nvm; node "$@"; }
+  npm()  { _load_nvm; npm  "$@"; }
+  npx()  { _load_nvm; npx  "$@"; }
+else
+  unset _nvm_sh
+fi
 
 ## FZF-Tab settings
 # disable sort when completing `git checkout`
@@ -180,6 +193,21 @@ fi
 if command -v lazygit >/dev/null 2>&1; then
   alias lazygit='CONFIG_DIR="$HOME/.config/lazygit" lazygit'
   alias lg=lazygit
+fi
+
+# Terminals only inject this into shells they spawn; zellij panes need it explicitly
+if [[ -n $GHOSTTY_RESOURCES_DIR ]]; then
+  source "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration
+elif [[ $TERM_PROGRAM == WezTerm || -n $WEZTERM_EXECUTABLE_DIR ]] \
+  && (( ! ${+functions[__wezterm_semantic_precmd]} )); then
+  for _wezterm_sh in \
+    "$WEZTERM_EXECUTABLE_DIR/../Resources/wezterm.sh" \
+    /usr/share/wezterm/wezterm.sh \
+    /etc/profile.d/wezterm.sh
+  do
+    [[ -r $_wezterm_sh ]] && { source "$_wezterm_sh"; break; }
+  done
+  unset _wezterm_sh
 fi
 
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
