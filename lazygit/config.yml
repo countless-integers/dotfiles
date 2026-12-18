@@ -2,7 +2,6 @@
 gui:
   nerdFontsVersion: "3"
   scrollHeight: 4
-
   # Theme macchiato:mauve
   # @see: https://github.com/catppuccin/lazygit/blob/main/themes-mergable/macchiato/mauve.yml
   theme:
@@ -25,9 +24,8 @@ gui:
       - '#cad3f5'
     searchingActiveBorderColor:
       - '#eed49f'
-
-  authorColors:
-    '*': '#b7bdf8'
+    authorColors:
+      '*': '#b7bdf8'
 # END DARK THEME
 
 # LIGHT THEME
@@ -61,7 +59,6 @@ gui:
 #   authorColors:
 #     '*': '#7287fd'
 # END LIGHT THEME
-
 os:
   editPreset: 'nvim'
 # If true, display a confirmation when subprocess terminates. This allows you to view the output of the subprocess before returning to Lazygit.
