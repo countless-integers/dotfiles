@@ -1,9 +1,8 @@
 // Compact tab template: no top tab-bar, no bottom status-bar — just the
-// one-row compact-bar at the bottom. Keybinding hints live in its F1 tooltip.
+// one-row compact-bar at the bottom.
 //
 // `plugin location="compact-bar"` is the *alias* (as the built-in compact
-// layout does), so the `tooltip "F1"` argument from the plugins block in
-// config.kdl applies here too. Using "zellij:compact-bar" would bypass it.
+// layout does), so its settings in the plugins block of config.kdl apply here.
 //
 // This exists as a named layout (rather than just default_layout "compact")
 // so it can be picked by name: in the layout-manager (Alt 0), or via

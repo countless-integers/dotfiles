@@ -80,20 +80,28 @@ keybinds {
 // Plugin aliases - can be used to change the implementation of Zellij
 // changing these requires a restart to take effect
 plugins {
-    about location="zellij:about"
-    compact-bar location="zellij:compact-bar"
-    configuration location="zellij:configuration"
-    filepicker location="zellij:strider" {
-        cwd "/"
+    tab-bar location="zellij:bars" {
+        role "tab-bar"
     }
-    plugin-manager location="zellij:plugin-manager"
-    session-manager location="zellij:session-manager"
-    status-bar location="zellij:status-bar"
+    status-bar location="zellij:bars" {
+        role "status-bar"
+    }
     strider location="zellij:strider"
-    tab-bar location="zellij:tab-bar"
+    compact-bar location="zellij:bars" {
+        role "compact-bar"
+    }
+    session-manager location="zellij:session-manager"
     welcome-screen location="zellij:session-manager" {
         welcome_screen true
     }
+    filepicker location="zellij:strider" {
+        cwd "/"
+    }
+    configuration location="zellij:configuration"
+    plugin-manager location="zellij:plugin-manager"
+    about location="zellij:about"
+    context-menu location="zellij:context-menu"
+    prompt location="zellij:prompt"
 }
 
 // Plugins to load in the background when a new session starts
@@ -103,7 +111,9 @@ plugins {
 // NOTE: replaces the shipped default, does not merge — repeat its entries here.
 load_plugins {
     // alt+click file paths -> $EDITOR floating, at the right line
-    "zellij:link"
+    "zellij:bars" {
+        role "link"
+    }
 }
 web_client {
     font "monospace"
@@ -137,6 +147,13 @@ theme_dark "catppuccin-macchiato-muted"
 // Requires `theme_dark` to also be set; otherwise `theme` is used.
 //
 theme_light "catppuccin-latte"
+
+// Pin the session to a dark or light appearance, ignoring what the host
+// terminal reports. Resolved before the first render. When unset, the host
+// terminal decides.
+// Options: dark, light
+//
+// explicit_theme_hue "dark"
 
 // Choose the base input mode of zellij.
 // Default: normal
@@ -186,6 +203,14 @@ default_layout "compact-default"
 //   - false
 //
 // pane_frames false
+
+// Set the pane frame style when pane_frames is enabled
+// Options:
+//   - titles (default - draw a title above each pane)
+//   - full (draw a full frame around each pane)
+//   - none (equivalent to pane_frames false)
+//
+// pane_frame_style "titles"
 
 // When attaching to an existing session with other users,
 // should the session be mirrored (true)
@@ -368,6 +393,59 @@ show_startup_tips false
 //
 // show_release_notes false
 
+// Whether to offer the desktop integration setup screen when a new session starts
+// (Requires restart)
+// Default: true
+//
+// show_setup_screen false
+
+// Whether Ctrl+ScrollWheel resizes panes
+// Default: true
+//
+// mouse_scroll_resize false
+
+// Whether scrolling a pane implicitly enters and exits Scroll mode
+// Default: true
+//
+// scroll_mode_sync false
+
+// Whether to show mouse hover help-text tips (resize help and group shortcuts)
+// Default: true
+//
+// mouse_hover_tips false
+
+// Whether to show the other sessions indicator in the tab bar and compact bar
+// Default: true
+//
+// session_indicator false
+
+// Whether a right click opens the right-click menu
+// When off, right clicks go to the focused pane only and Alt + right click clears the pane group
+// Plugins can still open the menu through their API
+// Default: true
+//
+// context_menu_enabled false
+
+// Bars a new session starts with hidden: "none" (Default), "all", or bar names
+// separated by commas, eg. "tab-bar,status-bar". Hidden bars come back with the
+// "Show bars" right-click menu item or the ToggleBars action. A ToggleBars
+// action without bar names hides every bar the next time it hides; to toggle
+// only the bars set here, name them, eg. ToggleBars "status-bar".
+//
+// bars_hidden_on_start "all"
+
+// Briefly show a note saying what was hidden and how to show it again whenever
+// bars are hidden
+// Default: true
+//
+// hidden_bars_notification false
+
+// While the bar that shows the keys of the current mode is hidden, show those
+// keys in a corner of the screen when entering a mode
+// Default: true
+//
+// mode_hints_when_bars_hidden false
+
 // Whether to enable mouse hover effects and pane grouping functionality
 // default is true
 // advanced_mouse_actions false
@@ -411,3 +489,65 @@ show_startup_tips false
 // typically work best. Set to 0 to use the number of (physical) CPU cores.
 // Note: This only applies to web clients at the moment.
 // client_async_worker_tasks 4
+
+// Status of panes, tabs and sessions: the symbols on frames and tabs, the inbox,
+// and the desktop app's tray icon and notifications. Every key is optional.
+// To turn all of this off, set `enabled false`.
+//
+// Each pane can also be set apart from this, from its right-click menu, the
+// pane mode keys or `zellij action`:
+//   - Watch pane (WatchPane): asks for more. Every finished command, even a
+//     short one, the pane exiting and its output going quiet all count as
+//     needing you. New output alone is not reported. Stays on until turned off.
+//   - Ignore output (IgnorePaneOutput): hides only the "new output" note;
+//     needing you, failures and finished commands are still reported.
+//   - Mute pane (MutePane, also MuteTab and MuteSession): hides everything the
+//     pane reports, including desktop notifications. It is still tracked, so
+//     unmuting shows its current state.
+//
+// attention {
+//     // Track what panes need and show it anywhere. When false, panes report
+//     // nothing: no markers, inbox, session card, counts in the session
+//     // indicator, tray badge or desktop notifications, and the watch and
+//     // mute entries leave the right-click menu. The other keys below only
+//     // apply when this is true.
+//     enabled true
+//
+//     // Show what a pane needs (approval, a failure, a finished command) in
+//     // its frame title.
+//     frame_markers true
+//
+//     // Show what a tab's panes need as a symbol in the tab bar.
+//     tab_markers true
+//
+//     // Tell the terminal Zellij runs in what the session needs, when that
+//     // terminal supports it.
+//     host_status true
+//
+//     // Show the desktop app's tray icon (sessions and notifications go on
+//     // when it is hidden).
+//     tray_icon true
+//
+//     // Notice when busy output goes quiet in "all" panes, or only in
+//     // "watched" ones.
+//     idle_rule "all"
+//
+//     // Seconds a successful command must run before it is reported as done.
+//     done_threshold_secs 10
+//
+//     // List commands as working once they run longer than
+//     // done_threshold_secs (off unless turned on). Commands that use the
+//     // full screen (vim, less, htop) or that you type into are left out.
+//     track_commands false
+//
+//     // Seconds of steady output before quiet detection applies.
+//     idle_activity_secs 10
+//
+//     // Seconds of silence after busy output that count as gone quiet.
+//     idle_silence_secs 3
+//
+//     // When a new session shows its session card: "attention" (when
+//     // something needs you), "always" or "never".
+//     startup_card "attention"
+//     // more keys (desktop_notifications, tray_badge, ...): zellij setup --dump-config
+// }
