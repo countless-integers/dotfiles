@@ -17,6 +17,13 @@ keybinds {
                 move_to_focused_tab true
             }
         }
+        bind "Alt 9" {
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode "locked"
+        }
         bind "Alt n" { NewPane; }
         bind "Alt x" { ToggleFloatingPanes; }
         bind "Alt z" { ToggleFocusFullscreen; }
@@ -32,6 +39,21 @@ keybinds {
         bind "Alt l" { MoveFocusOrTab "right"; }
         bind "Alt j" { MoveFocus "down"; }
         bind "Alt k" { MoveFocus "up"; }
+        bind "Alt =" "Alt +" { Resize "Increase"; }
+        bind "Alt -" { Resize "Decrease"; }
+        bind "Alt [" { PreviousSwapLayout; }
+        bind "Alt ]" { NextSwapLayout; }
+    }
+
+    // upstream switches to normal after opening it
+    session {
+        bind "w" {
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode "locked"
+        }
     }
 
     // navigating away should also leave scroll mode
