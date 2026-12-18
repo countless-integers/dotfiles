@@ -154,6 +154,7 @@ export PATH="${HOME}/.composer/vendor/bin:${HOME}/bin:/usr/local/bin:/usr/local/
 alias tf=terraform
 alias art='php artisan'
 alias gcd='cd $(git rev-parse --show-toplevel)'
+alias y=yazi
 
 # gwt.bash prints the picked worktree path; only a function can cd the shell into it
 if command -v gwt.bash >/dev/null 2>&1; then
